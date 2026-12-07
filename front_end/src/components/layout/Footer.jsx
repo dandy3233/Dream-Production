@@ -91,7 +91,7 @@ export default function Footer() {
 
             <p className="text-sm text-white/70 leading-relaxed max-w-sm">
               Premier Cinematography &amp; Photography Academy and commercial visual production
-              studio based in Addis Ababa, Ethiopia.
+              studio based in Metu, Oromia, Ethiopia.
             </p>
 
             <div className="flex items-center gap-2.5 pt-1">
@@ -160,17 +160,18 @@ export default function Footer() {
                 <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 text-gold">
                   <MapPin className="w-4 h-4" />
                 </span>
-                <span>Bole, Addis Ababa, Ethiopia</span>
+                <span>Metu, Oromia, Ethiopia</span>
               </li>
               <li>
                 <a
-                  href="tel:+251911000000"
+                  href="tel:+251 942 228 812"
                   className="flex items-center gap-3 hover:text-gold transition-colors duration-200"
                 >
                   <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 text-gold">
                     <Phone className="w-4 h-4" />
                   </span>
-                  <span>+251 911 000 000</span>
+                  
+                  <span>+251 942 228 812</span>
                 </a>
               </li>
               <li>

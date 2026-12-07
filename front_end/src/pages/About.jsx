@@ -27,10 +27,11 @@ export default function About() {
               Crafting Ethiopia’s Visual Legacy
             </h1>
             <p className="text-slateBrand text-sm sm:text-base leading-relaxed mb-4">
-              Founded in Addis Ababa, Dream Production began with a singular conviction: Ethiopian
-              stories deserve world-class cinema and photography. What started as a passionate
-              collective of filmmakers has grown into a premier production house and accredited
-              training academy.
+              Established in Metu, Oromia, Ethiopia, Dream Production is dedicated to
+              delivering high-quality filmmaking, photography, and visual storytelling.
+              Built on a passion for creativity and excellence, the company has developed
+              into a professional production house and training academy committed to
+              nurturing creative talent and showcasing Ethiopian stories to the world.
             </p>
             <p className="text-slateBrand text-sm sm:text-base leading-relaxed mb-8">
               We bridge commercial excellence with creative education — producing compelling
@@ -41,19 +42,19 @@ export default function About() {
             {/* 3 Metrics */}
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-navy">150+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-navy">53+</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slateBrand mt-1">
                   Commercials &amp; Films
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-brandBlue">1,200+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-brandBlue">4+</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slateBrand mt-1">
                   Academy Graduates
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-navy">7+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-navy">2+</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slateBrand mt-1">
                   Years of Storytelling
                 </div>
@@ -67,7 +68,7 @@ export default function About() {
               <div className="text-center text-white/80 p-8">
                 <LuFilm className="w-16 h-16 text-gold mx-auto mb-3 opacity-80" />
                 <p className="font-heading font-bold text-lg text-white">On-Set Production &amp; Academy</p>
-                <p className="text-xs text-white/65 mt-1">Bole Sub-City · Addis Ababa, Ethiopia</p>
+                <p className="text-xs text-white/65 mt-1">Metu, Oromia, Ethiopia</p>
               </div>
             </div>
 

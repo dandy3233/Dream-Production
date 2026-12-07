@@ -67,19 +67,6 @@ export default function Login() {
           Don't have an account?{' '}
           <Link to="/register" className="text-brandBlue font-medium hover:underline">Register here</Link>
         </p>
-
-        <div className="mt-5 p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slateBrand space-y-2">
-          <div className="font-semibold text-navy">Demo Student Credentials</div>
-          <div>Email: <span className="font-mono text-navy">student@dreamproduction.com</span></div>
-          <div>Password: <span className="font-mono text-navy">Student@1234</span></div>
-          <button
-            type="button"
-            onClick={() => setForm({ email: 'student@dreamproduction.com', password: 'Student@1234' })}
-            className="text-brandBlue font-semibold hover:underline"
-          >
-            Fill Demo Credentials
-          </button>
-        </div>
       </div>
       {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
     </div>

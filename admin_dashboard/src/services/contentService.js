@@ -56,4 +56,9 @@ export const contentService = {
   // Site Settings (Social Media)
   getSocialSettings: () => api.get('/settings/socials').then((r) => r.data),
   updateSocialSettings: (payload) => api.put('/settings/socials', payload).then((r) => r.data),
+  // Announcements
+  getAnnouncements: () => api.get('/announcements').then((r) => r.data),
+  createAnnouncement: (payload) => api.post('/announcements', payload).then((r) => r.data),
+  updateAnnouncement: (id, payload) => api.patch(`/announcements/${id}`, payload).then((r) => r.data),
+  deleteAnnouncement: (id) => api.delete(`/announcements/${id}`).then((r) => r.data),
 };

@@ -114,6 +114,12 @@ CREATE TABLE IF NOT EXISTS news_posts (
   category TEXT NOT NULL,
   excerpt TEXT NOT NULL,
   content TEXT NOT NULL,
+  description_one TEXT,
+  description_two TEXT,
+  description_three TEXT,
+  description_four TEXT,
+  images JSONB NOT NULL DEFAULT '[]'::jsonb,
+  tags JSONB NOT NULL DEFAULT '[]'::jsonb,
   cover_url TEXT,
   author_name TEXT NOT NULL DEFAULT 'Dream Production',
   published BOOLEAN NOT NULL DEFAULT TRUE,
@@ -166,10 +172,24 @@ CREATE TABLE IF NOT EXISTS site_settings (
 CREATE TABLE IF NOT EXISTS stats (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   label TEXT NOT NULL,
+  prefix TEXT NOT NULL DEFAULT '',
   target INTEGER NOT NULL DEFAULT 0,
   suffix TEXT NOT NULL DEFAULT '',
   icon TEXT NOT NULL DEFAULT 'users',
+  placement TEXT NOT NULL DEFAULT 'COUNTER',
   order_index INTEGER NOT NULL DEFAULT 0,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS announcements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title TEXT NOT NULL DEFAULT 'ANNOUNCEMENT',
+  message TEXT NOT NULL,
+  button_label TEXT NOT NULL DEFAULT 'Learn More',
+  link_url TEXT DEFAULT '/announcements',
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  order_index INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -809,7 +809,7 @@ export function Testimonials() {
 
 export function StatsManager() {
   const queryClient = useQueryClient();
-  const empty = { label: '', target: '', suffix: '+', icon: 'graduation', orderIndex: 0 };
+  const empty = { label: '', prefix: '', target: '', suffix: '+', icon: 'graduation', placement: 'COUNTER', orderIndex: 0 };
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -836,9 +836,11 @@ export function StatsManager() {
     setErr('');
     setForm({
       label: r.label,
+      prefix: r.prefix ?? '',
       target: r.target,
       suffix: r.suffix ?? '',
       icon: r.icon || 'graduation',
+      placement: r.placement || 'COUNTER',
       orderIndex: r.orderIndex || 0,
     });
     setModalOpen(true);
@@ -858,9 +860,11 @@ export function StatsManager() {
     try {
       const payload = {
         label: form.label,
+        prefix: form.prefix,
         target: Number(form.target),
         suffix: form.suffix,
         icon: form.icon,
+        placement: form.placement,
         orderIndex: Number(form.orderIndex || 0),
       };
       if (editId) await contentService.updateStat(editId, payload);
@@ -878,11 +882,27 @@ export function StatsManager() {
     { key: 'label', label: 'Label' },
     {
       key: 'target',
-      label: 'Count',
+      label: 'Display',
       render: (r) => (
         <span className="font-bold text-navy">
+          {r.prefix ? `${r.prefix} ` : ''}
           {r.target}
           {r.suffix}
+        </span>
+      ),
+    },
+    {
+      key: 'placement',
+      label: 'Section',
+      render: (r) => (
+        <span
+          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+            r.placement === 'HERO'
+              ? 'bg-amber-100 text-amber-800'
+              : 'bg-blue-100 text-blue-700'
+          }`}
+        >
+          {r.placement === 'HERO' ? 'Hero' : 'Counter'}
         </span>
       ),
     },
@@ -926,6 +946,17 @@ export function StatsManager() {
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-navy mb-1">Label</label>
             <input value={form.label} onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))} placeholder="e.g. Students Trained" required className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-navy mb-1">Section</label>
+            <select value={form.placement} onChange={(e) => setForm((f) => ({ ...f, placement: e.target.value }))} className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="COUNTER">Stats Counter Bar</option>
+              <option value="HERO">Home Hero Highlights</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-navy mb-1">Prefix (optional)</label>
+            <input value={form.prefix} onChange={(e) => setForm((f) => ({ ...f, prefix: e.target.value }))} placeholder="e.g. Up to or Over" className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
             <label className="block text-xs font-medium text-navy mb-1">Target Number</label>

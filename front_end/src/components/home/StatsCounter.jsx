@@ -73,9 +73,9 @@ function CounterItem({ label, target, suffix, icon, active }) {
 export default function StatsCounter() {
   const { ref, isVisible } = useScrollAnimation(0.2);
   const { data: apiStats = [] } = useQuery({
-    queryKey: ['stats'],
+    queryKey: ['stats', 'COUNTER'],
     queryFn: async () => {
-      const res = await api.get('/stats');
+      const res = await api.get('/stats', { params: { placement: 'COUNTER' } });
       return Array.isArray(res.data?.data) ? res.data.data : [];
     },
   });

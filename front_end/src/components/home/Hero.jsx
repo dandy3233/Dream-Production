@@ -1,11 +1,29 @@
 import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { LuArrowRight as ArrowRight } from 'react-icons/lu';
 import { useLanguage } from '../../context/LanguageContext';
+import api from '../../services/api';
 import heroFilmmaker from '../../assets/images/hero-filmmaker.jpg';
 import heroPhotographer from '../../assets/images/hero-photographer.jpg';
 
+const FALLBACK_HERO_STATS = [
+  { id: 'hero-1', prefix: 'Up to', target: 120, suffix: '+', label: 'Films & Commercials' },
+  { id: 'hero-2', prefix: 'Over', target: 500, suffix: '+', label: 'Academy Graduates' },
+];
+
 export default function Hero() {
   const { t } = useLanguage();
+  const { data: apiHeroStats = [] } = useQuery({
+    queryKey: ['stats', 'HERO'],
+    queryFn: async () => {
+      const res = await api.get('/stats', { params: { placement: 'HERO' } });
+      return Array.isArray(res.data?.data) ? res.data.data : [];
+    },
+    staleTime: 60_000,
+    retry: 1,
+  });
+
+  const heroStats = (apiHeroStats.length > 0 ? apiHeroStats : FALLBACK_HERO_STATS).slice(0, 2);
 
   return (
     <section className="relative bg-white overflow-hidden py-12 sm:py-16 lg:py-20">
@@ -36,26 +54,20 @@ export default function Hero() {
               </Link>
             </div>
 
-            {/* Two Stat Highlights (matching mockup layout) */}
+            {/* Two Stat Highlights (managed from Stats Counter Manager) */}
             <div className="mt-10 grid grid-cols-2 gap-6 max-w-xs sm:max-w-sm mx-auto lg:mx-0 text-left">
-              <div>
-                <p className="text-xs font-medium text-slateBrand">Up to</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-brandBlue leading-tight">
-                  120+
-                </p>
-                <p className="text-xs text-slateBrand mt-0.5">
-                  Films &amp; Commercials
-                </p>
-              </div>
-              <div>
-                <p className="text-xs font-medium text-slateBrand">Over</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-brandBlue leading-tight">
-                  500+
-                </p>
-                <p className="text-xs text-slateBrand mt-0.5">
-                  Academy Graduates
-                </p>
-              </div>
+              {heroStats.map((stat) => (
+                <div key={stat.id || stat.label}>
+                  {stat.prefix && (
+                    <p className="text-xs font-medium text-slateBrand">{stat.prefix}</p>
+                  )}
+                  <p className="text-2xl sm:text-3xl font-extrabold text-brandBlue leading-tight">
+                    {stat.target}
+                    {stat.suffix}
+                  </p>
+                  <p className="text-xs text-slateBrand mt-0.5">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
 

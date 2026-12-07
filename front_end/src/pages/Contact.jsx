@@ -10,7 +10,16 @@ import {
   LuMessageSquare as MessageSquare,
   LuFileText as FileText,
 } from 'react-icons/lu';
-import { FaTelegramPlane, FaInstagram, FaFacebookF, FaTiktok, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
+
+import {
+  FaTelegramPlane,
+  FaInstagram,
+  FaFacebookF,
+  FaTiktok,
+  FaYoutube,
+  FaLinkedinIn,
+} from 'react-icons/fa';
+
 import { contactService } from '../services/contactService';
 import Toast from '../components/common/Toast';
 import { useSocialLinks } from '../hooks/useSocialLinks';
@@ -34,9 +43,11 @@ const SOCIAL_META = [
 
 export default function Contact() {
   const socials = useSocialLinks();
+
   const socialLinks = SOCIAL_META
     .map((s) => ({ ...s, url: socials[s.key] }))
     .filter((s) => Boolean(s.url));
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -44,17 +55,25 @@ export default function Contact() {
     subject: SUBJECT_OPTIONS[0],
     message: '',
   });
+
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState(null);
 
-  const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const handleChange = (e) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
+
     try {
       await contactService.send(form);
-      setToast({ message: "Message sent! We'll respond within 24 hours.", type: 'success' });
+
+      setToast({
+        message: "Message sent! We'll respond within 24 hours.",
+        type: 'success',
+      });
+
       setForm({
         name: '',
         email: '',
@@ -64,7 +83,9 @@ export default function Contact() {
       });
     } catch (err) {
       setToast({
-        message: err.response?.data?.message || 'Failed to send message. Please try again.',
+        message:
+          err.response?.data?.message ||
+          'Failed to send message. Please try again.',
         type: 'error',
       });
     } finally {
@@ -74,64 +95,89 @@ export default function Contact() {
 
   return (
     <div className="bg-offwhite relative overflow-hidden">
+
       {/* Soft top-right ambient glow */}
       <div className="pointer-events-none absolute -top-20 right-0 w-[480px] h-[480px] rounded-full bg-brandBlue/10 blur-3xl" />
 
       {/* Top Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-3">
               <span className="w-8 h-0.5 bg-gold rounded-full" />
+
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
                 01 / GET IN TOUCH
               </span>
             </div>
+
             <h1 className="text-3xl sm:text-5xl font-extrabold text-navy tracking-tight">
               Let’s Frame Your Next Story
             </h1>
+
             <p className="text-slateBrand text-sm sm:text-base mt-3 leading-relaxed">
-              Whether you are commissioning a commercial film, booking studio time, or inquiring
-              about our academy cohorts in Addis Ababa, our producers are ready to collaborate.
+              Whether you are commissioning a commercial film, booking studio
+              time, or inquiring about our cinematography and photography
+              academy, our producers are ready to collaborate.
             </p>
           </div>
 
           {/* Response Time Badge Card */}
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm px-5 py-4 flex items-center gap-3.5 shrink-0 self-start md:self-auto">
+
             <div className="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center text-gold">
               <Clapperboard className="w-5 h-5" />
             </div>
+
             <div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-slateBrand">
                 Response Time
               </div>
-              <div className="text-sm font-bold text-navy mt-0.5">Within 24 Hours</div>
+
+              <div className="text-sm font-bold text-navy mt-0.5">
+                Within 24 Hours
+              </div>
             </div>
           </div>
+
         </div>
       </section>
 
       {/* Main 2-Column Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 relative z-10">
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
           {/* Left: Send Us a Message Card */}
           <form
             onSubmit={handleSubmit}
             className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5"
           >
+
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-navy">Send Us a Message</h2>
+                <h2 className="text-xl font-bold text-navy">
+                  Send Us a Message
+                </h2>
+
                 <p className="text-xs text-slateBrand mt-1">
-                  Fill out the brief below and our team will route it to the right department.
+                  Fill out the brief below and our team will route it to the
+                  right department.
                 </p>
               </div>
+
               <FileText className="w-6 h-6 text-slate-300 shrink-0" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+
+              {/* Full Name */}
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">Full Name</label>
+                <label className="block text-xs font-semibold text-navy mb-1.5">
+                  Full Name
+                </label>
+
                 <input
                   type="text"
                   name="name"
@@ -143,8 +189,12 @@ export default function Contact() {
                 />
               </div>
 
+              {/* Email Address */}
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">Email Address</label>
+                <label className="block text-xs font-semibold text-navy mb-1.5">
+                  Email Address
+                </label>
+
                 <input
                   type="email"
                   name="email"
@@ -156,8 +206,12 @@ export default function Contact() {
                 />
               </div>
 
+              {/* Phone Number */}
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">Phone Number</label>
+                <label className="block text-xs font-semibold text-navy mb-1.5">
+                  Phone Number
+                </label>
+
                 <input
                   type="tel"
                   name="phone"
@@ -168,8 +222,12 @@ export default function Contact() {
                 />
               </div>
 
+              {/* Subject */}
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">Subject</label>
+                <label className="block text-xs font-semibold text-navy mb-1.5">
+                  Subject
+                </label>
+
                 <select
                   name="subject"
                   value={form.subject}
@@ -183,10 +241,15 @@ export default function Contact() {
                   ))}
                 </select>
               </div>
+
             </div>
 
+            {/* Message */}
             <div>
-              <label className="block text-xs font-semibold text-navy mb-1.5">Message</label>
+              <label className="block text-xs font-semibold text-navy mb-1.5">
+                Message
+              </label>
+
               <textarea
                 name="message"
                 value={form.message}
@@ -198,13 +261,18 @@ export default function Contact() {
               />
             </div>
 
+            {/* Submit Button */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+
               <button
                 type="submit"
                 disabled={sending}
                 className="inline-flex items-center justify-center gap-2 bg-gold text-navy font-semibold px-6 py-3 rounded-xl shadow-sm hover:brightness-95 transition disabled:opacity-50"
               >
-                <span>{sending ? 'Sending...' : 'Send Message'}</span>
+                <span>
+                  {sending ? 'Sending...' : 'Send Message'}
+                </span>
+
                 <Send className="w-4 h-4" />
               </button>
 
@@ -212,97 +280,163 @@ export default function Contact() {
                 <Lock className="w-3.5 h-3.5 text-slateBrand" />
                 Your inquiry is kept confidential.
               </span>
+
             </div>
+
           </form>
 
-          {/* Right: Studio Headquarters + Map */}
+          {/* Right: Contact Information + Map */}
           <div className="lg:col-span-5 space-y-5">
-            {/* Dark Navy Headquarters Card */}
+
+            {/* Dark Navy Contact Information Card */}
             <div className="bg-navy text-white rounded-2xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
+
               <div className="pointer-events-none absolute -right-4 -top-4 w-28 h-28 border-2 border-white/10 rounded-xl rotate-12" />
 
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
-                Studio Headquarters
+                Contact Us
               </span>
-              <h3 className="text-xl font-bold mt-1 mb-6">Addis Ababa, Ethiopia</h3>
+
+              <h3 className="text-xl font-bold mt-1 mb-6">
+                Metu, Oromia, Ethiopia
+              </h3>
 
               <div className="space-y-4">
+
+                {/* Location */}
                 <div className="flex items-start gap-3.5">
+
                   <div className="w-9 h-9 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
+
                   <div>
-                    <div className="text-xs font-semibold text-gold">Studio Address</div>
-                    <div className="text-sm text-white/90 mt-0.5">Bole Sub-City, Woreda 03</div>
-                    <div className="text-xs text-white/70">Addis Ababa, Ethiopia</div>
+                    <div className="text-xs font-semibold text-gold">
+                      Location
+                    </div>
+
+                    <div className="text-sm text-white/90 mt-0.5">
+                      Metu, Oromia, Ethiopia
+                    </div>
                   </div>
+
                 </div>
 
+                {/* Phone Numbers */}
                 <div className="flex items-start gap-3.5">
+
                   <div className="w-9 h-9 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
+
                   <div>
-                    <div className="text-xs font-semibold text-gold">Phone</div>
-                    <div className="text-sm text-white/90 mt-0.5">+251 11 000 0000</div>
-                    <div className="text-xs text-white/70">+251 91 100 0000 (Mobile / WhatsApp)</div>
+                    <div className="text-xs font-semibold text-gold">
+                      Contact Us
+                    </div>
+
+                    <a
+                      href="tel:+251915898799"
+                      className="text-sm text-white/90 mt-1 block hover:text-gold transition"
+                    >
+                      +251 915 898 799
+                    </a>
+
+                    <a
+                      href="tel:+251942228812"
+                      className="text-sm text-white/90 mt-1 block hover:text-gold transition"
+                    >
+                      +251 942 228 812
+                    </a>
                   </div>
+
                 </div>
 
+                {/* Email */}
                 <div className="flex items-start gap-3.5">
+
                   <div className="w-9 h-9 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
+
                   <div>
-                    <div className="text-xs font-semibold text-gold">Email</div>
-                    <div className="text-sm text-white/90 mt-0.5">info@dreamproduction.et</div>
-                    <div className="text-xs text-white/70">academy@dreamproduction.et</div>
+                    <div className="text-xs font-semibold text-gold">
+                      Email
+                    </div>
+
+                    <div className="text-sm text-white/90 mt-0.5">
+                      info@dreamproduction.et
+                    </div>
+
+                    <div className="text-xs text-white/70">
+                      academy@dreamproduction.et
+                    </div>
                   </div>
+
                 </div>
 
+                {/* Working Hours */}
                 <div className="flex items-start gap-3.5">
+
                   <div className="w-9 h-9 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
+
                   <div>
-                    <div className="text-xs font-semibold text-gold">Working Hours</div>
-                    <div className="text-sm text-white/90 mt-0.5">Mon – Fri: 8:30 AM – 6:00 PM</div>
-                    <div className="text-xs text-white/70">Sat: 9:00 AM – 2:00 PM (Academy)</div>
+                    <div className="text-xs font-semibold text-gold">
+                      Working Hours
+                    </div>
+
+                    <div className="text-sm text-white/90 mt-0.5">
+                      Mon – Fri: 8:30 AM – 6:00 PM
+                    </div>
+
+                    <div className="text-xs text-white/70">
+                      Sat: 9:00 AM – 2:00 PM (Academy)
+                    </div>
                   </div>
+
                 </div>
+
               </div>
             </div>
 
-            {/* Embedded Map Card */}
-            <div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden h-56">
-              <iframe
-                title="Dream Production Studio Bole Addis Ababa"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=38.765%2C8.985%2C38.805%2C9.015&layer=mapnik"
-                className="w-full h-full border-0"
-                loading="lazy"
-              />
-              <div className="absolute bottom-3 left-3 bg-navy text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-gold" />
-                <span>Dream Production Studio · Bole</span>
-              </div>
-            </div>
+            {/* Embedded Google Map Card */}
+<div className="relative bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden h-56">
+
+  <iframe
+    title="Dream Production Metu Location"
+    src="https://www.google.com/maps?q=7HXH%2B3XR%20Dream%20Production%2C%20Metu&output=embed"
+    className="w-full h-full border-0"
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+    allowFullScreen
+  />
+
+
+</div>
+
           </div>
+
         </div>
       </section>
 
       {/* Connect With Us Band */}
       <section className="bg-navy text-white border-b border-white/10">
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
               Connect With Us
             </div>
+
             <h3 className="text-lg sm:text-xl font-bold mt-1">
               Follow Our Latest Reels &amp; Academy Updates
             </h3>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
+
             {socialLinks.map(({ name, url, Icon }) => (
               <a
                 key={name}
@@ -315,7 +449,9 @@ export default function Contact() {
                 <span>{name}</span>
               </a>
             ))}
+
           </div>
+
         </div>
       </section>
 
@@ -330,7 +466,15 @@ export default function Contact() {
         <MessageSquare className="w-5 h-5" />
       </a>
 
-      {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+      {/* Toast Notifications */}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+
     </div>
   );
 }

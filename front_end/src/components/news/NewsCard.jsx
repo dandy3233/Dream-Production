@@ -1,23 +1,76 @@
-import { Link } from 'react-router-dom';
-import { formatDate } from '../../utils/formatDate';
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import { MdPerson, MdDateRange } from "react-icons/md";
+import { IoIosArrowRoundForward } from "react-icons/io";
+import { formatNewsDate } from "../../hooks/useNewsPage";
 
-export default function NewsCard({ post }) {
+function NewsCard({ post }) {
+  if (!post) return null;
+
+  const target = post.routeKey || post.slug || post._id || post.id;
+
   return (
-    <article className="bg-white rounded-2xl border overflow-hidden shadow-sm flex flex-col">
-      {post.coverUrl && <img src={post.coverUrl} alt={post.title} className="h-48 w-full object-cover" />}
-      <div className="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span className="text-xs font-semibold text-brandBlue uppercase">{post.category}</span>
-          <h3 className="text-lg font-bold text-navy mt-1 mb-2">{post.title}</h3>
-          <p className="text-sm text-slateBrand mb-4">{post.excerpt}</p>
-        </div>
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span>{formatDate(post.publishedAt)}</span>
-          <Link to={`/news/${post.slug}`} className="text-navy font-semibold hover:text-gold">
-            Read More →
-          </Link>
+    <Link
+      to={`/news/${target}`}
+      className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-transform w-full cursor-pointer"
+    >
+      <div className="relative overflow-hidden aspect-[16/10] w-full">
+        <img
+          src={post.imageCover}
+          alt={post.title}
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+        />
+      </div>
+
+      <div className="flex w-full bg-white p-6 2xl:p-6">
+        <div className="flex w-full flex-col items-start">
+          <div className="w-full mb-4 flex items-center justify-between text-xs 2xl:text-base">
+            <div className="flex items-center">
+              <MdPerson className="mr-1 text-lg text-sky-500" />
+              <span>{post.author}</span>
+            </div>
+
+            <div className="flex items-center">
+              <MdDateRange className="mr-1 text-lg text-sky-500" />
+              <span>{formatNewsDate(post.happenedOn)}</span>
+            </div>
+          </div>
+
+          <h1 className="line-clamp-2 mb-4 text-left font-bold leading-8 text-[#1a1a1a] transition-colors group-hover:text-sky-500 text-xl 2xl:text-xl">
+            {post.title ? post.title.charAt(0).toUpperCase() + post.title.slice(1) : ""}
+          </h1>
+
+          <span
+            className="
+              mt-2 lg:mt-2
+              text-sm xs:text-base sm:text-base md:text-lg lg:text-base 2xl:text-base
+              inline-flex items-center font-semibold gap-1.5 sm:gap-2
+              text-[#00A3E0] transition-colors
+            "
+          >
+            Read More
+            <IoIosArrowRoundForward
+              size={22}
+              className="group-hover:translate-x-1 transition-transform"
+            />
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
+
+NewsCard.propTypes = {
+  post: PropTypes.shape({
+    _id: PropTypes.string,
+    id: PropTypes.string,
+    slug: PropTypes.string,
+    routeKey: PropTypes.string,
+    title: PropTypes.string,
+    imageCover: PropTypes.string,
+    happenedOn: PropTypes.string,
+    author: PropTypes.string,
+  }),
+};
+
+export default NewsCard;

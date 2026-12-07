@@ -12,6 +12,7 @@ import Certificates from './pages/Certificates';
 import Messages from './pages/Messages';
 import PortfolioManager from './pages/PortfolioManager';
 import NewsManager from './pages/NewsManager';
+import AnnouncementsManager from './pages/AnnouncementsManager';
 import StaffUsers from './pages/StaffUsers';
 import { Students, Courses, TeamManager, StatsManager, Testimonials, Settings, NotFound } from './pages/misc';
 
@@ -38,6 +39,7 @@ export default function App() {
             <Route path="courses" element={<Courses />} />
             <Route path="portfolio" element={<PortfolioManager />} />
             <Route path="news" element={<NewsManager />} />
+            <Route path="announcements" element={<AnnouncementsManager />} />
             <Route path="certificates" element={<Certificates />} />
             <Route path="messages" element={<Messages />} />
             <Route path="team" element={<TeamManager />} />

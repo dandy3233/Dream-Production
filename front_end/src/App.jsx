@@ -12,6 +12,7 @@ import Portfolio from './pages/Portfolio';
 import PortfolioDetail from './pages/PortfolioDetail';
 import News from './pages/News';
 import NewsDetail from './pages/NewsDetail';
+import Announcements from './pages/Announcements';
 import Certificate from './pages/Certificate';
 import About from './pages/About';
 import Team from './pages/Team';
@@ -46,6 +47,7 @@ export default function App() {
               <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
               <Route path="/news" element={<News />} />
               <Route path="/news/:slug" element={<NewsDetail />} />
+              <Route path="/announcements" element={<Announcements />} />
               <Route path="/certificate" element={<Certificate />} />
               <Route path="/about" element={<About />} />
               <Route path="/team" element={<Team />} />

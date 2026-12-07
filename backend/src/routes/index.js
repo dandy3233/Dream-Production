@@ -15,6 +15,7 @@ import adminRoutes from './admin.routes.js';
 import statsRoutes from './stats.routes.js';
 import paymentAccountRoutes from './paymentAccount.routes.js';
 import settingsRoutes from './settings.routes.js';
+import announcementRoutes from './announcement.routes.js';
 
 const router = Router();
 
@@ -36,5 +37,6 @@ router.use('/admin', adminRoutes);
 router.use('/stats', statsRoutes);
 router.use('/payment-accounts', paymentAccountRoutes);
 router.use('/settings', settingsRoutes);
+router.use('/announcements', announcementRoutes);
 
 export default router;

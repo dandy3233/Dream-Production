@@ -45,11 +45,6 @@ export default function Login() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <div className="mt-6 p-4 bg-slate-50 rounded-xl text-xs text-slateBrand">
-          <strong>Demo credentials:</strong><br />
-          Admin: admin@dreamproduction.com / Admin@1234<br />
-          Staff: staff@dreamproduction.com / Staff@1234
-        </div>
       </div>
     </div>
   );

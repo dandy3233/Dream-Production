@@ -52,7 +52,7 @@ export const WHY_CHOOSE_US = [
 export const MILESTONES = [
   {
     year: '2018',
-    title: 'Foundation in Addis Ababa',
+    title: 'Foundation in Metu, Oromia, Ethiopia',
     desc: 'Dream Production launched as an independent film and photography collective producing commercials and cultural documentaries.',
   },
   {
@@ -67,7 +67,7 @@ export const MILESTONES = [
   },
   {
     year: '2025',
-    title: 'Bole Flagship Studio & Digital Portal',
-    desc: 'Opened our new Bole Sub-City studio with a cyclorama stage, color grading suite, and online student & certificate portal.',
+    title: 'Metu Flagship Studio & Digital Portal',
+    desc: 'Opened our new Metu, Oromia, Ethiopia studio with a cyclorama stage, color grading suite, and online student & certificate portal.',
   },
 ];
