@@ -74,11 +74,11 @@ npm run dev                  # http://localhost:5174
 
 ## Demo Credentials (after seed)
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@dreamproduction.com | Admin@1234 |
-| Staff | staff@dreamproduction.com | Staff@1234 |
-| Student | student@dreamproduction.com | Student@1234 |
+| Role | 
+|---|---|
+| Admin |
+| Staff | 
+| Student | 
 
 ---
 
