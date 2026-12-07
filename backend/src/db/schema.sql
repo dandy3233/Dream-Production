@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS certificates (
   issue_date TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   grade TEXT,
   status TEXT NOT NULL DEFAULT 'VALID',
+  batch_name TEXT,
   pdf_url TEXT,
   registration_id UUID REFERENCES registrations(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

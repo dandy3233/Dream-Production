@@ -1,5 +1,12 @@
 import { Router } from 'express';
-import { getUsers, createStaffUser, toggleUserStatus, updateUser, deleteUser } from '../controllers/user.controller.js';
+import {
+  getUsers,
+  createStaffUser,
+  toggleUserStatus,
+  updateUser,
+  resetUserPassword,
+  deleteUser,
+} from '../controllers/user.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { authorize } from '../middleware/role.middleware.js';
 
@@ -10,6 +17,7 @@ router.get('/users', getUsers);
 router.post('/users', createStaffUser);
 router.patch('/users/:id', updateUser);
 router.patch('/users/:id/toggle', toggleUserStatus);
+router.patch('/users/:id/reset-password', resetUserPassword);
 router.delete('/users/:id', deleteUser);
 
 export default router;

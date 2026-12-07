@@ -24,7 +24,7 @@ export const contentService = {
   getCertificates: () => api.get('/certificates').then((r) => r.data),
   issueCertificate: (payload) => api.post('/certificates', payload).then((r) => r.data),
   importCertificates: (items) => api.post('/certificates/import', { items }).then((r) => r.data),
-  downloadAllCertificatesPdf: () => api.get('/certificates/pdf/all', { responseType: 'blob' }).then((r) => r.data),
+  downloadAllCertificatesPdf: (params) => api.get('/certificates/pdf/all', { params, responseType: 'blob' }).then((r) => r.data),
   updateCertificate: (id, payload) => api.patch(`/certificates/${id}`, payload).then((r) => r.data),
   deleteCertificate: (id) => api.delete(`/certificates/${id}`).then((r) => r.data),
   // Messages
@@ -36,6 +36,7 @@ export const contentService = {
   createUser: (payload) => api.post('/admin/users', payload).then((r) => r.data),
   updateUser: (id, payload) => api.patch(`/admin/users/${id}`, payload).then((r) => r.data),
   toggleUser: (id) => api.patch(`/admin/users/${id}/toggle`).then((r) => r.data),
+  resetUserPassword: (id, payload) => api.patch(`/admin/users/${id}/reset-password`, payload).then((r) => r.data),
   deleteUser: (id) => api.delete(`/admin/users/${id}`).then((r) => r.data),
   // Courses
   getCourses: () => api.get('/courses').then((r) => r.data),
