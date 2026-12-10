@@ -20,7 +20,13 @@ export default function Profile() {
     fullName: user?.fullName || '',
     phone: user?.phone || '',
   });
+  const [pwForm, setPwForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
   const [loading, setLoading] = useState(false);
+  const [pwLoading, setPwLoading] = useState(false);
   const [toast, setToast] = useState(null);
 
   const initials = (user?.fullName || 'DP')
@@ -46,6 +52,34 @@ export default function Profile() {
       });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault();
+    if (pwForm.newPassword.length < 6) {
+      setToast({ message: 'New password must be at least 6 characters.', type: 'error' });
+      return;
+    }
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      setToast({ message: 'New passwords do not match.', type: 'error' });
+      return;
+    }
+    setPwLoading(true);
+    try {
+      await portalService.updatePassword({
+        currentPassword: pwForm.currentPassword,
+        newPassword: pwForm.newPassword,
+      });
+      setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      setToast({ message: 'Password updated successfully!', type: 'success' });
+    } catch (err) {
+      setToast({
+        message: err.response?.data?.message || 'Failed to update password.',
+        type: 'error',
+      });
+    } finally {
+      setPwLoading(false);
     }
   };
 
@@ -122,20 +156,63 @@ export default function Profile() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
-            <div className="flex items-center gap-2 text-navy font-bold">
+          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+            <div className="flex items-center gap-2 text-navy font-bold border-b border-slate-100 pb-3">
               <KeyRound className="w-4 h-4 text-gold" />
               <span>Password &amp; Security</span>
             </div>
-            <p className="text-xs text-slateBrand leading-relaxed">
-              Need to update your password? Use our secure email reset flow anytime.
-            </p>
-            <Link
-              to="/forgot-password"
-              className="inline-block text-sm font-semibold text-brandBlue hover:underline"
-            >
-              Reset Password →
-            </Link>
+            <form onSubmit={handlePasswordSubmit} className="space-y-3">
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">
+                  Current Password
+                </label>
+                <input
+                  type="password"
+                  value={pwForm.currentPassword}
+                  onChange={(e) =>
+                    setPwForm((p) => ({ ...p, currentPassword: e.target.value }))
+                  }
+                  required
+                  placeholder="Enter current password"
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">
+                  New Password
+                </label>
+                <input
+                  type="password"
+                  value={pwForm.newPassword}
+                  onChange={(e) =>
+                    setPwForm((p) => ({ ...p, newPassword: e.target.value }))
+                  }
+                  required
+                  minLength={6}
+                  placeholder="At least 6 characters"
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">
+                  Confirm New Password
+                </label>
+                <input
+                  type="password"
+                  value={pwForm.confirmPassword}
+                  onChange={(e) =>
+                    setPwForm((p) => ({ ...p, confirmPassword: e.target.value }))
+                  }
+                  required
+                  minLength={6}
+                  placeholder="Re-enter new password"
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                />
+              </div>
+              <Button type="submit" disabled={pwLoading} className="w-full">
+                {pwLoading ? 'Updating...' : 'Update Password'}
+              </Button>
+            </form>
           </div>
         </div>
 

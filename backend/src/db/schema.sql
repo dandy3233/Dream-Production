@@ -194,3 +194,19 @@ CREATE TABLE IF NOT EXISTS announcements (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS activity_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  user_name TEXT NOT NULL,
+  user_email TEXT,
+  user_role TEXT,
+  action TEXT NOT NULL,
+  module TEXT NOT NULL,
+  method TEXT NOT NULL,
+  path TEXT NOT NULL,
+  description TEXT,
+  status_code INTEGER NOT NULL DEFAULT 200,
+  ip_address TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

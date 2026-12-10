@@ -38,6 +38,7 @@ export const contentService = {
   toggleUser: (id) => api.patch(`/admin/users/${id}/toggle`).then((r) => r.data),
   resetUserPassword: (id, payload) => api.patch(`/admin/users/${id}/reset-password`, payload).then((r) => r.data),
   deleteUser: (id) => api.delete(`/admin/users/${id}`).then((r) => r.data),
+  getActivityLogs: (params) => api.get('/admin/activity-logs', { params }).then((r) => r.data),
   // Courses
   getCourses: () => api.get('/courses').then((r) => r.data),
   createCourse: (payload) => api.post('/courses', payload).then((r) => r.data),

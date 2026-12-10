@@ -14,6 +14,7 @@ import PortfolioManager from './pages/PortfolioManager';
 import NewsManager from './pages/NewsManager';
 import AnnouncementsManager from './pages/AnnouncementsManager';
 import StaffUsers from './pages/StaffUsers';
+import ActivityLogs from './pages/ActivityLogs';
 import { Students, Courses, TeamManager, StatsManager, Testimonials, Settings, NotFound } from './pages/misc';
 
 export default function App() {
@@ -46,6 +47,7 @@ export default function App() {
             <Route path="stats" element={<StatsManager />} />
             <Route path="testimonials" element={<Testimonials />} />
             <Route path="staff" element={<StaffUsers />} />
+            <Route path="activity-logs" element={<ActivityLogs />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<NotFound />} />
           </Route>

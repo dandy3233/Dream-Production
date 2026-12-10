@@ -11,6 +11,7 @@ import {
   LuAward as Award,
   LuMessageSquare as MessageSquare,
   LuUserCog as UserCog,
+  LuHistory as History,
   LuSettings as Settings,
   LuLogOut as LogOut,
   LuTrendingUp as TrendingUp,
@@ -51,8 +52,9 @@ const navGroups = [
     label: 'Admin',
     adminOnly: true,
     items: [
-      { to: '/staff',    label: 'Staff Users', icon: UserCog },
-      { to: '/settings', label: 'Settings',    icon: Settings },
+      { to: '/staff',         label: 'Staff Users',   icon: UserCog },
+      { to: '/activity-logs', label: 'Activity Logs', icon: History },
+      { to: '/settings',      label: 'Settings',      icon: Settings },
     ],
   },
 ];

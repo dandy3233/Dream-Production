@@ -3,7 +3,6 @@ import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import {
   LuLayoutDashboard as LayoutDashboard,
   LuFileText as FileText,
-  LuCircleCheck as CheckCircle,
   LuCreditCard as CreditCard,
   LuAward as Award,
   LuUser as User,
@@ -21,7 +20,6 @@ const NAV_GROUPS = [
     items: [
       { to: '/portal', label: 'Dashboard', icon: LayoutDashboard, end: true },
       { to: '/portal/registration', label: 'My Registration', icon: FileText },
-      { to: '/portal/approval', label: 'Approval Status', icon: CheckCircle },
       { to: '/portal/payments', label: 'Payment Status', icon: CreditCard },
       { to: '/portal/certificate', label: 'My Certificate', icon: Award },
     ],

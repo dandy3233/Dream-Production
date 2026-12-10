@@ -28,7 +28,6 @@ import NotFound from './pages/NotFound';
 // Portal
 import PortalDashboard from './pages/portal/PortalDashboard';
 import MyRegistration from './pages/portal/MyRegistration';
-import ApprovalStatus from './pages/portal/ApprovalStatus';
 import PaymentStatus from './pages/portal/PaymentStatus';
 import MyCertificate from './pages/portal/MyCertificate';
 import Profile from './pages/portal/Profile';
@@ -73,7 +72,6 @@ export default function App() {
             >
               <Route index element={<PortalDashboard />} />
               <Route path="registration" element={<MyRegistration />} />
-              <Route path="approval" element={<ApprovalStatus />} />
               <Route path="payments" element={<PaymentStatus />} />
               <Route path="certificate" element={<MyCertificate />} />
               <Route path="profile" element={<Profile />} />

@@ -20,8 +20,15 @@ export const authenticate = async (req, res, next) => {
     );
 
     const user = rows[0];
-    if (!user || !user.isActive) {
-      return sendError(res, 'User not found or inactive', 401);
+    if (!user) {
+      return sendError(res, 'User not found', 401);
+    }
+    if (!user.isActive) {
+      return sendError(
+        res,
+        'Your account has been suspended. Please contact administration.',
+        403
+      );
     }
 
     req.user = user;

@@ -4,6 +4,7 @@ import { generateToken } from '../utils/generateToken.js';
 import { hashPassword, comparePassword } from '../utils/hashPassword.js';
 import { sendSuccess, sendError } from '../utils/apiResponse.js';
 import { sendEmail } from '../services/email.service.js';
+import { recordActivity } from '../services/activityLog.service.js';
 import { env } from '../config/env.js';
 
 export const register = async (req, res, next) => {
@@ -22,6 +23,25 @@ export const register = async (req, res, next) => {
 
     const user = rows[0];
     const token = generateToken({ id: user.id, role: user.role });
+    if (['ADMIN', 'STAFF'].includes(user.role)) {
+      recordActivity({
+        userId: user.id,
+        userName: user.fullName || user.email,
+        userEmail: user.email,
+        userRole: user.role,
+        action: 'LOGIN',
+        module: 'Auth',
+        method: 'POST',
+        path: '/api/auth/login',
+        description: `${user.role} signed in`,
+        statusCode: 200,
+        ipAddress:
+          req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
+          req.ip ||
+          req.socket?.remoteAddress ||
+          null,
+      });
+    }
     return sendSuccess(res, { user, token }, 'Account created successfully', 201);
   } catch (err) {
     next(err);
@@ -37,12 +57,39 @@ export const login = async (req, res, next) => {
       [email.trim()]
     );
     const user = rows[0];
-    if (!user || !user.isActive) return sendError(res, 'Invalid email or password', 401);
+    if (!user) return sendError(res, 'Invalid email or password', 401);
 
     const match = await comparePassword(password, user.passwordHash);
     if (!match) return sendError(res, 'Invalid email or password', 401);
 
+    if (!user.isActive) {
+      return sendError(
+        res,
+        'Your account has been suspended. Please contact administration.',
+        403
+      );
+    }
+
     const token = generateToken({ id: user.id, role: user.role });
+    if (['ADMIN', 'STAFF'].includes(user.role)) {
+      recordActivity({
+        userId: user.id,
+        userName: user.fullName || user.email,
+        userEmail: user.email,
+        userRole: user.role,
+        action: 'LOGIN',
+        module: 'Auth',
+        method: 'POST',
+        path: '/api/auth/login',
+        description: `${user.role} signed in`,
+        statusCode: 200,
+        ipAddress:
+          req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
+          req.ip ||
+          req.socket?.remoteAddress ||
+          null,
+      });
+    }
     return sendSuccess(
       res,
       {

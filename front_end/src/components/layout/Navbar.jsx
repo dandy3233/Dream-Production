@@ -278,7 +278,7 @@ export default function Navbar() {
       {/* ── Mobile drawer overlay ── */}
       <div
         className={[
-          'fixed inset-0 z-30 lg:hidden transition-all duration-300',
+          'fixed inset-0 z-50 lg:hidden transition-all duration-300',
           open ? 'visible' : 'invisible',
         ].join(' ')}
       >
@@ -361,8 +361,8 @@ export default function Navbar() {
               <Phone className="w-4 h-4 text-gold shrink-0" />
               <div>
                 <p className="text-[10px] text-slateBrand uppercase tracking-wider font-semibold">Studio / Production</p>
-                <a href="tel:+251911000000" className="text-xs text-navy font-bold hover:text-brandBlue transition">
-                  +251 911 000 000
+                <a href="tel:+251942228812" className="text-xs text-navy font-bold hover:text-brandBlue transition">
+                  +251 942 228 812
                 </a>
               </div>
             </div>

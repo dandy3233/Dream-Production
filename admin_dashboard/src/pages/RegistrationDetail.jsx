@@ -1,9 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { registrationService } from '../services/registrationService';
+import { paymentService } from '../services/paymentService';
 import { StatusBadge, resolveMediaUrl } from '../components/common/index.jsx';
 import { formatters } from '../utils/formatters';
+
+function getRegTotalFee(reg) {
+  if (!reg) return 0;
+  if (Array.isArray(reg.selectedCourses) && reg.selectedCourses.length > 0) {
+    const sum = reg.selectedCourses.reduce((acc, c) => acc + Number(c.fee || 0), 0);
+    if (sum > 0) return sum;
+  }
+  return Number(reg.course?.fee || 0);
+}
 
 export default function RegistrationDetail() {
   const { id } = useParams();
@@ -11,6 +21,9 @@ export default function RegistrationDetail() {
   const [office, setOffice] = useState({
     staffName: '', officeRemarks: '', paymentStatus: '', approvalStatus: '', stampApplied: false,
   });
+  const [partialAmount, setPartialAmount] = useState('');
+  const [partialMethod, setPartialMethod] = useState('Cash');
+  const [partialRef, setPartialRef] = useState('');
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState(null);
   const [credentials, setCredentials] = useState(null);
@@ -32,12 +45,40 @@ export default function RegistrationDetail() {
     });
   }, [reg]);
 
+  const balanceInfo = useMemo(() => {
+    const totalFee = getRegTotalFee(reg);
+    const alreadyPaid = (reg?.payments || [])
+      .filter((p) => ['APPROVED', 'COMPLETED'].includes(String(p.status || 'COMPLETED').toUpperCase()))
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const currentBalance = Math.max(0, totalFee - alreadyPaid);
+    const payingNow = Math.max(0, Number(partialAmount || 0));
+    const remainingAfter = Math.max(0, currentBalance - payingNow);
+    return { totalFee, alreadyPaid, currentBalance, payingNow, remainingAfter };
+  }, [reg, partialAmount]);
+
   const saveOffice = async (extra = {}) => {
     setSaving(true);
     try {
+      const payingNow = Number(partialAmount || 0);
+      if (office.paymentStatus === 'PARTIAL' && payingNow > 0) {
+        await paymentService.record({
+          registrationId: reg.id,
+          amount: payingNow,
+          method: partialMethod,
+          referenceNo: partialRef.trim() || undefined,
+          paymentStatus:
+            balanceInfo.currentBalance > 0 && payingNow >= balanceInfo.currentBalance
+              ? 'PAID'
+              : 'PARTIAL',
+        });
+        setPartialAmount('');
+        setPartialRef('');
+      }
       const res = await registrationService.updateOfficeUse(id, { ...office, ...extra });
       queryClient.setQueryData(['admin', 'registration', id], res.data);
+      queryClient.invalidateQueries({ queryKey: ['admin', 'registration', id] });
       queryClient.invalidateQueries({ queryKey: ['admin', 'registrations'] });
+      queryClient.invalidateQueries({ queryKey: ['admin', 'payments'] });
       queryClient.invalidateQueries({ queryKey: ['admin', 'certificates'] });
       if (res.data?.studentCredentials) {
         setCredentials(res.data.studentCredentials);
@@ -185,6 +226,96 @@ export default function RegistrationDetail() {
             Official Stamp Applied
           </label>
         </div>
+
+        {/* Partial Payment Amount & Live Balance Breakdown */}
+        {office.paymentStatus === 'PARTIAL' && (
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                Partial Payment Details
+              </span>
+              {balanceInfo.currentBalance > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPartialAmount(String(Math.round(balanceInfo.currentBalance / 2)))}
+                  className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition"
+                >
+                  Fill 50% ({formatters.currency(Math.round(balanceInfo.currentBalance / 2))})
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">
+                  Amount Paid Now (ETB)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  value={partialAmount}
+                  onChange={(e) => setPartialAmount(e.target.value)}
+                  placeholder="e.g. 5000"
+                  className="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">Payment Method</label>
+                <select
+                  value={partialMethod}
+                  onChange={(e) => setPartialMethod(e.target.value)}
+                  className="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                >
+                  {['Cash', 'Bank Transfer', 'Telebirr', 'Mobile Money', 'Other'].map((m) => (
+                    <option key={m}>{m}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">
+                  Reference No. (optional)
+                </label>
+                <input
+                  value={partialRef}
+                  onChange={(e) => setPartialRef(e.target.value)}
+                  placeholder="e.g. FT261234"
+                  className="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-amber-200/80 text-xs">
+              <div>
+                <div className="text-slate-500">Total Fee</div>
+                <div className="font-bold text-navy text-sm">
+                  {formatters.currency(balanceInfo.totalFee)}
+                </div>
+              </div>
+              <div>
+                <div className="text-slate-500">Paid So Far</div>
+                <div className="font-bold text-emerald-700 text-sm">
+                  {formatters.currency(balanceInfo.alreadyPaid)}
+                </div>
+              </div>
+              <div>
+                <div className="text-slate-500">Paying Now</div>
+                <div className="font-bold text-brandBlue text-sm">
+                  {formatters.currency(balanceInfo.payingNow)}
+                </div>
+              </div>
+              <div>
+                <div className="text-slate-500">Remaining Left</div>
+                <div
+                  className={`font-bold text-sm ${
+                    balanceInfo.remainingAfter > 0 ? 'text-red-600' : 'text-emerald-700'
+                  }`}
+                >
+                  {formatters.currency(balanceInfo.remainingAfter)}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         <div>
           <label className="block text-sm font-medium text-navy mb-1">Remarks</label>
           <textarea
