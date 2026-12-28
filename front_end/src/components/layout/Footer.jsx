@@ -196,8 +196,16 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="pt-6 text-center text-xs text-white/55">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
           <p>© {new Date().getFullYear()} Dream Production &amp; Academy. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-gold transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-gold transition-colors">
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
 

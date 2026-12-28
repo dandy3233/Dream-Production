@@ -17,6 +17,8 @@ import Certificate from './pages/Certificate';
 import About from './pages/About';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import Terms from './pages/Terms';
 import Register from './pages/Register';
 import RegisterForm from './pages/RegisterForm';
 import RegisterSuccess from './pages/RegisterSuccess';
@@ -51,6 +53,8 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/team" element={<Team />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="/register" element={<Register />} />
               <Route path="/register/form" element={<RegisterForm />} />
               <Route path="/register/success" element={<RegisterSuccess />} />

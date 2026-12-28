@@ -55,9 +55,11 @@ export const contentService = {
   updatePaymentAccount: (id, payload) => api.patch(`/payment-accounts/${id}`, payload).then((r) => r.data),
   togglePaymentAccount: (id) => api.patch(`/payment-accounts/${id}/toggle`).then((r) => r.data),
   deletePaymentAccount: (id) => api.delete(`/payment-accounts/${id}`).then((r) => r.data),
-  // Site Settings (Social Media)
+  // Site Settings (Social Media & Legal Pages)
   getSocialSettings: () => api.get('/settings/socials').then((r) => r.data),
   updateSocialSettings: (payload) => api.put('/settings/socials', payload).then((r) => r.data),
+  getLegalSettings: () => api.get('/settings/legal').then((r) => r.data),
+  updateLegalSettings: (payload) => api.put('/settings/legal', payload).then((r) => r.data),
   // Announcements
   getAnnouncements: () => api.get('/announcements').then((r) => r.data),
   createAnnouncement: (payload) => api.post('/announcements', payload).then((r) => r.data),

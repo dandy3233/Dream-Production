@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://dreamproductionplc.com/sitemap.xml

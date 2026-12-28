@@ -1030,6 +1030,21 @@ export function Settings() {
   const [socialsSaving, setSocialsSaving] = useState(false);
   const [socialsMsg, setSocialsMsg] = useState('');
 
+  const emptyLegal = {
+    contactPhone: '+251 942 228 812',
+    contactEmail: 'kayesadawit@gmail.com',
+    contactLocation: 'Metu, Oromia, Ethiopia',
+    privacyTitle: 'Privacy Policy',
+    privacyUpdatedAt: String(new Date().getFullYear()),
+    privacySections: [],
+    termsTitle: 'Terms of Service',
+    termsUpdatedAt: String(new Date().getFullYear()),
+    termsSections: [],
+  };
+  const [legal, setLegal] = useState(emptyLegal);
+  const [legalSaving, setLegalSaving] = useState(false);
+  const [legalMsg, setLegalMsg] = useState('');
+
   const { data: accounts = [], isLoading: loading } = useQuery({
     queryKey: ['admin', 'payment-accounts'],
     queryFn: () => contentService.getPaymentAccounts().then((r) => r.data || []),
@@ -1040,9 +1055,18 @@ export function Settings() {
     queryFn: () => contentService.getSocialSettings().then((r) => r.data || {}),
   });
 
+  const { data: fetchedLegal, isLoading: legalLoading } = useQuery({
+    queryKey: ['admin', 'legal'],
+    queryFn: () => contentService.getLegalSettings().then((r) => r.data || {}),
+  });
+
   useEffect(() => {
     if (fetchedSocials) setSocials({ ...emptySocials, ...fetchedSocials });
   }, [fetchedSocials]);
+
+  useEffect(() => {
+    if (fetchedLegal) setLegal({ ...emptyLegal, ...fetchedLegal });
+  }, [fetchedLegal]);
 
   const load = () => queryClient.invalidateQueries({ queryKey: ['admin', 'payment-accounts'] });
 
@@ -1061,6 +1085,45 @@ export function Settings() {
     } finally {
       setSocialsSaving(false);
     }
+  };
+
+  const saveLegal = async (e) => {
+    e.preventDefault();
+    setLegalSaving(true);
+    setLegalMsg('');
+    try {
+      const res = await contentService.updateLegalSettings(legal);
+      setLegal({ ...emptyLegal, ...(res.data || legal) });
+      queryClient.invalidateQueries({ queryKey: ['admin', 'legal'] });
+      setLegalMsg('Privacy Policy & Terms saved!');
+      setTimeout(() => setLegalMsg(''), 3000);
+    } catch {
+      setLegalMsg('Failed to save legal pages.');
+    } finally {
+      setLegalSaving(false);
+    }
+  };
+
+  const updateLegalSection = (field, idx, key, val) => {
+    setLegal((prev) => {
+      const list = [...(prev[field] || [])];
+      list[idx] = { ...list[idx], [key]: val };
+      return { ...prev, [field]: list };
+    });
+  };
+
+  const addLegalSection = (field) => {
+    setLegal((prev) => ({
+      ...prev,
+      [field]: [...(prev[field] || []), { heading: '', body: '' }],
+    }));
+  };
+
+  const removeLegalSection = (field, idx) => {
+    setLegal((prev) => ({
+      ...prev,
+      [field]: (prev[field] || []).filter((_, i) => i !== idx),
+    }));
   };
 
   const openAdd = () => {
@@ -1208,10 +1271,202 @@ export function Settings() {
           >
             Social Media URLs
           </button>
+          <button
+            type="button"
+            onClick={() => setTab('legal')}
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
+              tab === 'legal' ? 'bg-[#0d1b2e] text-white shadow-sm' : 'text-slate-600 hover:text-navy'
+            }`}
+          >
+            Legal Pages (Privacy &amp; Terms)
+          </button>
         </div>
       </div>
 
-      {tab === 'socials' ? (
+      {tab === 'legal' ? (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-4xl space-y-6">
+          <div className="pb-3 border-b border-slate-100">
+            <h2 className="font-bold text-navy text-base">Privacy Policy &amp; Terms of Service</h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Edit the content displayed on /privacy-policy and /terms on the public website.
+            </p>
+          </div>
+
+          {legalLoading ? (
+            <div className="py-10 text-center text-sm text-slate-400">Loading legal pages...</div>
+          ) : (
+            <form onSubmit={saveLegal} className="space-y-8">
+              {/* Contact Details */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div>
+                  <label className="block text-xs font-semibold text-navy mb-1">Contact Phone</label>
+                  <input
+                    value={legal.contactPhone || ''}
+                    onChange={(e) => setLegal((l) => ({ ...l, contactPhone: e.target.value }))}
+                    className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-navy mb-1">Contact Email</label>
+                  <input
+                    type="email"
+                    value={legal.contactEmail || ''}
+                    onChange={(e) => setLegal((l) => ({ ...l, contactEmail: e.target.value }))}
+                    className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-navy mb-1">Location</label>
+                  <input
+                    value={legal.contactLocation || ''}
+                    onChange={(e) => setLegal((l) => ({ ...l, contactLocation: e.target.value }))}
+                    className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              {/* Privacy Policy Editor */}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-bold text-navy text-sm uppercase tracking-wider">
+                    Privacy Policy
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => addLegalSection('privacySections')}
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-brandBlue/10 text-brandBlue hover:bg-brandBlue hover:text-white transition"
+                  >
+                    + Add Section
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-navy mb-1">Page Title</label>
+                    <input
+                      value={legal.privacyTitle || ''}
+                      onChange={(e) => setLegal((l) => ({ ...l, privacyTitle: e.target.value }))}
+                      className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-navy mb-1">Last Updated</label>
+                    <input
+                      value={legal.privacyUpdatedAt || ''}
+                      onChange={(e) => setLegal((l) => ({ ...l, privacyUpdatedAt: e.target.value }))}
+                      className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  {(legal.privacySections || []).map((sec, idx) => (
+                    <div key={idx} className="p-4 rounded-xl border border-slate-200 space-y-2.5 bg-slate-50/40">
+                      <div className="flex items-center gap-2">
+                        <input
+                          value={sec.heading || ''}
+                          onChange={(e) => updateLegalSection('privacySections', idx, 'heading', e.target.value)}
+                          placeholder="Section heading..."
+                          className="flex-1 border border-slate-200 bg-white rounded-lg px-3 py-1.5 text-sm font-semibold text-navy"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeLegalSection('privacySections', idx)}
+                          className="text-xs font-semibold text-red-600 hover:underline px-2"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                      <textarea
+                        value={sec.body || ''}
+                        onChange={(e) => updateLegalSection('privacySections', idx, 'body', e.target.value)}
+                        rows={3}
+                        placeholder="Section content..."
+                        className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Terms of Service Editor */}
+              <div className="space-y-4 pt-4 border-t border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-bold text-navy text-sm uppercase tracking-wider">
+                    Terms of Service
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => addLegalSection('termsSections')}
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-brandBlue/10 text-brandBlue hover:bg-brandBlue hover:text-white transition"
+                  >
+                    + Add Section
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-navy mb-1">Page Title</label>
+                    <input
+                      value={legal.termsTitle || ''}
+                      onChange={(e) => setLegal((l) => ({ ...l, termsTitle: e.target.value }))}
+                      className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-navy mb-1">Last Updated</label>
+                    <input
+                      value={legal.termsUpdatedAt || ''}
+                      onChange={(e) => setLegal((l) => ({ ...l, termsUpdatedAt: e.target.value }))}
+                      className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  {(legal.termsSections || []).map((sec, idx) => (
+                    <div key={idx} className="p-4 rounded-xl border border-slate-200 space-y-2.5 bg-slate-50/40">
+                      <div className="flex items-center gap-2">
+                        <input
+                          value={sec.heading || ''}
+                          onChange={(e) => updateLegalSection('termsSections', idx, 'heading', e.target.value)}
+                          placeholder="Section heading..."
+                          className="flex-1 border border-slate-200 bg-white rounded-lg px-3 py-1.5 text-sm font-semibold text-navy"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeLegalSection('termsSections', idx)}
+                          className="text-xs font-semibold text-red-600 hover:underline px-2"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                      <textarea
+                        value={sec.body || ''}
+                        onChange={(e) => updateLegalSection('termsSections', idx, 'body', e.target.value)}
+                        rows={3}
+                        placeholder="Section content..."
+                        className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2 text-sm"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 pt-2">
+                <button
+                  type="submit"
+                  disabled={legalSaving}
+                  className="bg-[#0d1b2e] hover:bg-brandBlue text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition disabled:opacity-50"
+                >
+                  {legalSaving ? 'Saving...' : 'Save Legal Pages'}
+                </button>
+                {legalMsg && (
+                  <span className={`text-sm font-medium ${legalMsg.includes('Failed') ? 'text-red-500' : 'text-emerald-600'}`}>
+                    {legalMsg}
+                  </span>
+                )}
+              </div>
+            </form>
+          )}
+        </div>
+      ) : tab === 'socials' ? (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-3xl">
           <div className="mb-5 pb-3 border-b border-slate-100">
             <h2 className="font-bold text-navy text-base">Social Media Links</h2>
